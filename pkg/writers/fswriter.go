@@ -67,6 +67,7 @@ func (f *FSWriter) hugoIndexContent(name string, node *manifest.Node, docBlob []
 	return buf.Bytes(), nil
 }
 
+// Check if target is inside the root directory
 func checkContainment(root, target, label string) error {
 	rel, err := filepath.Rel(root, filepath.Clean(target))
 	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
